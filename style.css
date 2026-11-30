@@ -12,3 +12,5 @@
 .hero-logo{position:absolute;z-index:1;width:clamp(150px,18vw,280px);height:auto;right:11%;top:14%;filter:drop-shadow(0 8px 24px #0005);pointer-events:none}
 @media(max-width:1000px){.hero-logo{right:7%;width:170px}}
 @media(max-width:720px){.brand-logo{width:36px;height:36px}.hero-logo{width:105px;right:5%;top:25px}}
+
+.telegram-contact{white-space:normal;text-align:center;margin-top:16px}.telegram-note{max-width:760px;font-size:14px;line-height:1.6;color:var(--muted);margin-top:18px}
