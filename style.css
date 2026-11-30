@@ -14,3 +14,6 @@
 @media(max-width:720px){.brand-logo{width:36px;height:36px}.hero-logo{width:105px;right:5%;top:25px}}
 
 .telegram-contact{white-space:normal;text-align:center;margin-top:16px}.telegram-note{max-width:760px;font-size:14px;line-height:1.6;color:var(--muted);margin-top:18px}
+
+.contacts .telegram-contact{background:#171916;color:#f6f0e5;border-color:#171916}.contacts .telegram-note{color:#34372f}
+
