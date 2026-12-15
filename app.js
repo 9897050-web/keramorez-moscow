@@ -1,3 +1,4 @@
+function trackGoal(name){if(typeof window.ym==='function')window.ym(115108795,'reachGoal',name);}
 'use strict';
 const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n);
@@ -41,8 +42,11 @@ $('calc-form').addEventListener('change',()=>{includeCurrent=true;update();});
 $('calc-form').addEventListener('submit',e=>e.preventDefault());
 $('add-detail').addEventListener('click',()=>{const d=readDetail();if(!KeramoCalc.calculateDetail(d).valid||!includeCurrent)return;saved.push(d);includeCurrent=false;update();});
 $('reset').addEventListener('click',()=>{saved=[];includeCurrent=true;$('calc-form').reset();update();});
-$('download-estimate').addEventListener('click',()=>{const text=summary();if(!text)return;const blob=new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='keramorez-raschet.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('copy-estimate').addEventListener('click',async()=>{const text=summary();if(!text)return;try{await navigator.clipboard.writeText(text);$('copy-status').textContent='Расчёт скопирован. Откройте Telegram по кнопке ниже и отправьте расчёт специалисту.';}catch{$('copy-text').value=text;$('copy-dialog').showModal();$('copy-text').select();}});
+$('download-estimate').addEventListener('click',()=>{const text=summary();if(!text)return;const blob=new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='keramorez-raschet.txt';document.body.append(a);a.click();trackGoal('estimate_download');a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('copy-estimate').addEventListener('click',async()=>{const text=summary();if(!text)return;try{await navigator.clipboard.writeText(text);trackGoal('estimate_copy');$('copy-status').textContent='Расчёт скопирован. Откройте Telegram по кнопке ниже и отправьте расчёт специалисту.';}catch{$('copy-text').value=text;$('copy-dialog').showModal();$('copy-text').select();}});
 $('close-dialog').addEventListener('click',()=>$('copy-dialog').close());
 document.querySelectorAll('[data-operation]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=angle][value="'+a.dataset.operation+'"]').checked=true;includeCurrent=true;update();}));
 update();
+
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener("click",()=>trackGoal("phone_click")));
+document.querySelectorAll('a[href^="https://t.me/kvadratny_vopros_bot"]').forEach(a=>a.addEventListener("click",()=>trackGoal("telegram_click")));
